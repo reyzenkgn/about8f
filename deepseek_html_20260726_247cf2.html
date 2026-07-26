@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REYZEN Bot - WhatsApp Automation</title>
+    <style>
+        /* ============ RESET & BASE ============ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0f0f1a;
+            color: #e0e0e0;
+            min-height: 100vh;
+        }
+
+        /* ============ LOGIN PAGE ============ */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+        }
+
+        .login-box {
+            background: #1e1e32;
+            padding: 40px;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .login-header h1 {
+            font-size: 28px;
+            color: #a78bfa;
+        }
+
+        .login-header p {
+            color: #888;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            color: #ccc;
+            font-size: 14px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #333;
+            border-radius: 8px;
+            background: #2a2a42;
+            color: #e0e0e0;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #a78bfa;
+        }
+
+        .login-footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+            font-size: 12px;
+        }
+
+        /* ============ BUTTONS ============ */
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background: #a78bfa;
+            color: #1a1a2e;
+        }
+        .btn-primary:hover {
+            background: #8b6fe6;
+            transform: translateY(-1px);
+        }
+
+        .btn-success {
+            background: #34d399;
+            color: #1a1a2e;
+        }
+        .btn-success:hover {
+            background: #2bbd88;
+            transform: translateY(-1px);
+        }
+
+        .btn-danger {
+            background: #ef4444;
+            color: #fff;
+        }
+        .btn-danger:hover {
+            background: #dc2626;
+            transform: translateY(-1px);
+        }
+
+        .btn-warning {
+            background: #f59e0b;
+            color: #1a1a2e;
+        }
+        .btn-warning:hover {
+            background: #d97706;
+            transform: translateY(-1px);
+        }
+
+        .btn-block {
+            width: 100%;
+        }
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 12px;
+        }
+
+        /* ============ ALERT ============ */
+        .alert {
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .alert-error {
+            background: #450a0a;
+            color: #fca5a5;
+            border: 1px solid #7f1d1d;
+        }
+        .alert-success {
+            background: #064e3b;
+            color: #6ee7b7;
+            border: 1px solid #065f46;
+        }
+        .alert-info {
+            background: #1e3a5f;
+            color: #93c5fd;
+            border: 1px solid #1e40af;
+        }
+
+        /* ============ DASHBOARD LAYOUT ============ */
+        .app-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 240px;
+            background: #1a1a2e;
+            padding: 24px;
+            border-right: 1px solid #2a2a42;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 100;
+        }
+
+        .sidebar-brand {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 30px;
+        }
+        .sidebar-brand h2 {
+            font-size: 22px;
+            color: #a78bfa;
+        }
+        .sidebar-brand span {
+            color: #888;
+            font-size: 14px;
+        }
+
+        .sidebar-nav a {
+            display: block;
+            padding: 12px 16px;
+            color: #aaa;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s;
+            margin-bottom: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .sidebar-nav a:hover {
+            background: #2a2a42;
+            color: #fff;
+        }
+        .sidebar-nav a.active {
+            background: #2a2a42;
+            color: #a78bfa;
+        }
+        .sidebar-nav a.logout {
+            color: #ef4444;
+            margin-top: 20px;
+            border-top: 1px solid #2a2a42;
+            padding-top: 16px;
+        }
+        .sidebar-nav a.logout:hover {
+            background: #3a1a1a;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 24px;
+            margin-left: 240px;
+            overflow-y: auto;
+        }
+
+        /* Topbar */
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .topbar h1 {
+            font-size: 24px;
+        }
+
+        .topbar-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #1e1e32;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        .status-dot.online {
+            background: #34d399;
+            animation: pulse-green 2s infinite;
+        }
+        .status-dot.offline {
+            background: #ef4444;
+        }
+        .status-dot.connecting {
+            background: #f59e0b;
+            animation: pulse-yellow 1s infinite;
+        }
+
+        @keyframes pulse-green {
+            0%,
+            100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+        @keyframes pulse-yellow {
+            0%,
+            100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.3;
+            }
+        }
+
+        /* ============ STATS ============ */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: #1e1e32;
+            padding: 20px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            border: 1px solid #2a2a42;
+            transition: border-color 0.3s;
+        }
+        .stat-card:hover {
+            border-color: #a78bfa;
+        }
+
+        .stat-icon {
+            font-size: 32px;
+        }
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            display: block;
+        }
+        .stat-label {
+            font-size: 13px;
+            color: #888;
+        }
+
+        /* ============ QR SECTION ============ */
+        .qr-section {
+            background: #1e1e32;
+            padding: 24px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border: 1px solid #2a2a42;
+        }
+        .qr-section h2 {
+            margin-bottom: 8px;
+        }
+        .qr-section p {
+            color: #888;
+            margin-bottom: 16px;
+        }
+
+        .qr-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background: #0f0f1a;
+            border-radius: 8px;
+            min-height: 220px;
+        }
+
+        .qr-container img {
+            max-width: 200px;
+            border-radius: 8px;
+        }
+
+        .qr-empty {
+            text-align: center;
+            color: #888;
+        }
+        .qr-empty button {
+            margin-top: 12px;
+        }
+
+        .qr-connected {
+            font-size: 18px;
+            color: #34d399;
+            text-align: center;
+        }
+        .qr-loading {
+            color: #f59e0b;
+            text-align: center;
+        }
+
+        /* ============ TABS ============ */
+        .tab-content {
+            margin-top: 20px;
+        }
+
+        .tab-panel {
+            display: none;
+            background: #1e1e32;
+            padding: 24px;
+            border-radius: 12px;
+            border: 1px solid #2a2a42;
+        }
+        .tab-panel.active {
+            display: block;
+        }
+        .tab-panel h2 {
+            margin-bottom: 16px;
+        }
+
+        .tab-actions {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+        .tab-actions input {
+            flex: 1;
+            padding: 10px 14px;
+            border: 1px solid #333;
+            border-radius: 8px;
+            background: #2a2a42;
+            color: #e0e0e0;
+            font-size: 14px;
+            min-width: 150px;
+            transition: border-color 0.3s;
+        }
+        .tab-actions input:focus {
+            outline: none;
+            border-color: #a78bfa;
+        }
+
+        /* ============ ITEM LIST ============ */
+        .item-list {
+            list-style: none;
+        }
+        .item-list li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            background: #2a2a42;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            border: 1px solid #333;
+            transition: border-color 0.3s;
+        }
+        .item-list li:hover {
+            border-color: #a78bfa;
+        }
+        .item-list li .item-text {
+            word-break: break-word;
+            flex: 1;
+            margin-right: 12px;
+        }
+        .item-list li .item-text strong {
+            color: #a78bfa;
+        }
+        .item-list li .empty {
+            color: #666;
+            width: 100%;
+            text-align: center;
+        }
+
+        /* ============ SETTINGS ============ */
+        .settings-form {
+            max-width: 500px;
+        }
+        .settings-form label {
+            display: block;
+            margin-bottom: 8px;
+            color: #ccc;
+            font-weight: 500;
+        }
+        .settings-form textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #333;
+            border-radius: 8px;
+            background: #2a2a42;
+            color: #e0e0e0;
+            resize: vertical;
+            font-family: inherit;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+        .settings-form textarea:focus {
+            outline: none;
+            border-color: #a78bfa;
+        }
+        .settings-form button {
+            margin-top: 12px;
+        }
+
+        /* ============ RESPONSIVE ============ */
+        .menu-toggle {
+            display: none;
+            background: #1e1e32;
+            border: 1px solid #333;
+            color: #e0e0e0;
+            padding: 10px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s;
+                width: 280px;
+            }
+            .sidebar.open {
+                transform: translateX(0);
+            }
+            .main-content {
+                margin-left: 0;
+                padding: 16px;
+            }
+            .menu-toggle {
+                display: block;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .tab-actions {
+                flex-direction: column;
+            }
+            .tab-actions input {
+                width: 100%;
+            }
+            .topbar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            .login-box {
+                padding: 24px;
+                margin: 16px;
+            }
+            .qr-container img {
+                max-width: 160px;
+            }
+        }
+
+        /* ============ SCROLLBAR ============ */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1a1a2e;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #a78bfa;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8b6fe6;
+        }
+
+        /* Toast notification */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            padding: 14px 24px;
+            border-radius: 10px;
+            color: #fff;
+            font-weight: 500;
+            z-index: 999;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.4s;
+            max-width: 400px;
+        }
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        .toast-success {
+            background: #065f46;
+        }
+        .toast-error {
+            background: #7f1d1d;
+        }
+        .toast-info {
+            background: #1e40af;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================================ -->
+    <!-- LOGIN PAGE -->
+    <!-- ============================================================ -->
+    <div id="loginPage" class="login-container">
+        <div class="login-box">
+            <div class="login-header">
+                <h1>🤖 REYZEN Bot</h1>
+                <p>WhatsApp Automation Dashboard</p>
+            </div>
+            <div id="loginAlert"></div>
+            <form id="loginForm" onsubmit="return handleLogin(event)">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="loginUsername" placeholder="Masukkan username" value="admin" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" placeholder="Masukkan password" value="reyzen123" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Login</button>
+            </form>
+            <p class="login-footer">Default: admin / reyzen123</p>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- DASHBOARD -->
+    <!-- ============================================================ -->
+    <div id="dashboardPage" style="display:none;">
+        <div class="app-container">
+            <!-- Sidebar -->
+            <aside class="sidebar" id="sidebar">
+                <div class="sidebar-brand">
+                    <h2>🤖 REYZEN</h2>
+                    <span>Bot</span>
+                </div>
+                <nav class="sidebar-nav">
+                    <a class="active" data-tab="dashboard" onclick="switchTab('dashboard')">📊 Dashboard</a>
+                    <a data-tab="keywords" onclick="switchTab('keywords')">🔑 Keywords</a>
+                    <a data-tab="greetings" onclick="switchTab('greetings')">👋 Greetings</a>
+                    <a data-tab="settings" onclick="switchTab('settings')">⚙️ Settings</a>
+                    <a class="logout" onclick="logout()">🚪 Logout</a>
+                </nav>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <!-- Topbar -->
+                <header class="topbar">
+                    <div style="display:flex;align-items:center;gap:12px;">
+                        <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+                        <h1 id="pageTitle">Dashboard</h1>
+                    </div>
+                    <div class="topbar-status">
+                        <span class="status-dot offline" id="statusDot"></span>
+                        <span id="statusText">⏳ Memuat...</span>
+                    </div>
+                </header>
+
+                <!-- ===== TAB: Dashboard ===== -->
+                <div id="tab-dashboard" class="tab-panel active">
+                    <!-- Stats -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">📱</div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="statStatus">-</span>
+                                <span class="stat-label">Status Bot</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🔑</div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="statKeywords">0</span>
+                                <span class="stat-label">Keywords</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">👋</div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="statGreetings">0</span>
+                                <span class="stat-label">Greetings</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">⚡</div>
+                            <div class="stat-info">
+                                <span class="stat-value">REYZEN</span>
+                                <span class="stat-label">Bot Name</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- QR Section -->
+                    <div class="qr-section">
+                        <h2>📱 Hubungkan WhatsApp</h2>
+                        <p>Scan QR Code dengan WhatsApp untuk mengaktifkan bot</p>
+                        <div class="qr-container" id="qrContainer">
+                            <div class="qr-empty">
+                                <p>🔴 Belum terhubung</p>
+                                <button onclick="generateQR()" class="btn btn-primary">Generate QR</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Info -->
+                    <div class="alert alert-info">
+                        <strong>💡 Cara Penggunaan:</strong>
+                        <ol style="margin-top:8px;padding-left:20px;line-height:1.8;">
+                            <li>Klik <strong>Generate QR</strong> dan scan dengan WhatsApp di ponsel</li>
+                            <li>Setelah terhubung, buka tab <strong>Keywords</strong> untuk menambah auto-reply</li>
+                            <li>Buka tab <strong>Greetings</strong> untuk menambah sambutan otomatis</li>
+                            <li>Atur <strong>Default Reply</strong> di tab Settings</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <!-- ===== TAB: Keywords ===== -->
+                <div id="tab-keywords" class="tab-panel">
+                    <h2>🔑 Keyword Auto-Reply</h2>
+                    <p style="color:#888;margin-bottom:16px;">Bot akan membalas pesan jika mengandung kata kunci tertentu.</p>
+                    <div class="tab-actions">
+                        <input type="text" id="keywordKey" placeholder="Kata kunci (contoh: help)">
+                        <input type="text" id="keywordValue" placeholder="Balasan otomatis">
+                        <button onclick="addKeyword()" class="btn btn-success">➕ Tambah</button>
+                    </div>
+                    <ul class="item-list" id="keywordList">
+                        <li><span class="empty">Belum ada keyword. Tambahkan di atas!</span></li>
+                    </ul>
+                </div>
+
+                <!-- ===== TAB: Greetings ===== -->
+                <div id="tab-greetings" class="tab-panel">
+                    <h2>👋 Greeting Messages</h2>
+                    <p style="color:#888;margin-bottom:16px;">Balasan khusus untuk sapaan seperti "halo", "hi", dll.</p>
+                    <div class="tab-actions">
+                        <input type="text" id="greetingKey" placeholder="Sapaan (contoh: halo)">
+                        <input type="text" id="greetingValue" placeholder="Balasan sambutan">
+                        <button onclick="addGreeting()" class="btn btn-success">➕ Tambah</button>
+                    </div>
+                    <ul class="item-list" id="greetingList">
+                        <li><span class="empty">Belum ada greeting. Tambahkan di atas!</span></li>
+                    </ul>
+                </div>
+
+                <!-- ===== TAB: Settings ===== -->
+                <div id="tab-settings" class="tab-panel">
+                    <h2>⚙️ Pengaturan</h2>
+                    <div class="settings-form">
+                        <label>Default Reply</label>
+                        <p style="color:#888;font-size:13px;margin-bottom:8px;">Balasan jika tidak ada keyword/greeting yang cocok</p>
+                        <textarea id="defaultReply" rows="4">Maaf, saya tidak mengerti pesan Anda. Ketik "help" untuk bantuan.</textarea>
+                        <button onclick="saveSettings()" class="btn btn-primary">💾 Simpan Pengaturan</button>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <!-- ============================================================ -->
+    <!-- JAVASCRIPT -->
+    <!-- ============================================================ -->
+    <script>
+        // ============================================================
+        // DATA STORE (localStorage)
+        // ============================================================
+        const DB_KEY = 'reyzen_bot_data';
+
+        function getData() {
+            try {
+                return JSON.parse(localStorage.getItem(DB_KEY)) || {
+                    keywords: {},
+                    greetings: {},
+                    settings: {
+                        defaultReply: 'Maaf, saya tidak mengerti pesan Anda. Ketik "help" untuk bantuan.'
+                    },
+                    isLoggedIn: false,
+                    botStatus: 'offline'
+                };
+            } catch {
+                return {
+                    keywords: {},
+                    greetings: {},
+                    settings: {
+                        defaultReply: 'Maaf, saya tidak mengerti pesan Anda. Ketik "help" untuk bantuan.'
+                    },
+                    isLoggedIn: false,
+                    botStatus: 'offline'
+                };
+            }
+        }
+
+        function saveData(data) {
+            localStorage.setItem(DB_KEY, JSON.stringify(data));
+        }
+
+        // ============================================================
+        // LOGIN
+        // ============================================================
+        const ADMIN_USERNAME = 'admin';
+        const ADMIN_PASSWORD = 'reyzen123';
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const username = document.getElementById('loginUsername').value.trim();
+            const password = document.getElementById('loginPassword').value.trim();
+
+            if (username === ADMIN_USERNAME && password === ADMIN_PASSWORD) {
+                const data = getData();
+                data.isLoggedIn = true;
+                saveData(data);
+                showDashboard();
+                showToast('✅ Login berhasil! Selamat datang REYZEN Bot.', 'success');
+                return false;
+            } else {
+                document.getElementById('loginAlert').innerHTML =
+                    '<div class="alert alert-error">❌ Username atau password salah!</div>';
+                return false;
+            }
+        }
+
+        function logout() {
+            const data = getData();
+            data.isLoggedIn = false;
+            saveData(data);
+            document.getElementById('dashboardPage').style.display = 'none';
+            document.getElementById('loginPage').style.display = 'flex';
+            showToast('👋 Logout berhasil', 'info');
+        }
+
+        // ============================================================
+        // DASHBOARD RENDER
+        // ============================================================
+        function showDashboard() {
+            document.getElementById('loginPage').style.display = 'none';
+            document.getElementById('dashboardPage').style.display = 'block';
+            renderAll();
+        }
+
+        function renderAll() {
+            const data = getData();
+            const keywordCount = Object.keys(data.keywords || {}).length;
+            const greetingCount = Object.keys(data.greetings || {}).length;
+
+            document.getElementById('statKeywords').textContent = keywordCount;
+            document.getElementById('statGreetings').textContent = greetingCount;
+
+            // Status
+            const status = data.botStatus || 'offline';
+            const dot = document.getElementById('statusDot');
+            const text = document.getElementById('statusText');
+
+            if (status === 'online') {
+                dot.className = 'status-dot online';
+                text.textContent = '🟢 Connected';
+                document.getElementById('statStatus').textContent = 'Online';
+            } else if (status === 'connecting') {
+                dot.className = 'status-dot connecting';
+                text.textContent = '🔄 Connecting...';
+                document.getElementById('statStatus').textContent = 'Menghubungkan';
+            } else {
+                dot.className = 'status-dot offline';
+                text.textContent = '🔴 Disconnected';
+                document.getElementById('statStatus').textContent = 'Offline';
+            }
+
+            // QR
+            renderQR();
+
+            // Render lists
+            renderKeywordList();
+            renderGreetingList();
+            renderSettings();
+        }
+
+        // ============================================================
+        // QR CODE
+        // ============================================================
+        let qrData = null;
+
+        function renderQR() {
+            const container = document.getElementById('qrContainer');
+            const data = getData();
+
+            if (data.botStatus === 'online') {
+                container.innerHTML = `
+                    <div class="qr-connected">
+                        ✅ Bot sudah terhubung! <br>
+                        <span style="font-size:14px;color:#888;">Scan QR tidak diperlukan</span>
+                    </div>
+                `;
+                return;
+            }
+
+            if (data.botStatus === 'connecting') {
+                container.innerHTML = `
+                    <div class="qr-loading">
+                        ⏳ Menghubungkan... <br>
+                        <span style="font-size:14px;color:#888;">Tunggu sebentar</span>
+                    </div>
+                `;
+                return;
+            }
+
+            if (qrData) {
+                container.innerHTML = `
+                    <img src="${qrData}" alt="QR Code" style="max-width:200px;border-radius:8px;">
+                `;
+                return;
+            }
+
+            container.innerHTML = `
+                <div class="qr-empty">
+                    <p>🔴 Belum ada QR Code</p>
+                    <button onclick="generateQR()" class="btn btn-primary">Generate QR</button>
+                </div>
+            `;
+        }
+
+        function generateQR() {
+            const data = getData();
+            data.botStatus = 'connecting';
+            saveData(data);
+
+            // Simulasi generate QR (dalam real app, ini dari backend)
+            // Di sini kita buat QR dummy untuk demo
+            const dummyQR = 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=REYZEN_BOT_DEMO_' + Date.now();
+            qrData = dummyQR;
+
+            // Simulasi koneksi berhasil setelah 5 detik
+            showToast('⏳ Menghubungkan ke WhatsApp...', 'info');
+            setTimeout(() => {
+                const data2 = getData();
+                data2.botStatus = 'online';
+                saveData(data2);
+                qrData = null;
+                renderAll();
+                showToast('✅ REYZEN Bot berhasil terhubung!', 'success');
+            }, 5000);
+
+            renderAll();
+        }
+
+        // ============================================================
+        // KEYWORDS CRUD
+        // ============================================================
+        function renderKeywordList() {
+            const data = getData();
+            const list = document.getElementById('keywordList');
+            const keys = Object.keys(data.keywords || {});
+
+            if (keys.length === 0) {
+                list.innerHTML = '<li><span class="empty">Belum ada keyword. Tambahkan di atas!</span></li>';
+                return;
+            }
+
+            list.innerHTML = keys.map(key => `
+                <li>
+                    <span class="item-text"><strong>${escapeHtml(key)}</strong>: ${escapeHtml(data.keywords[key])}</span>
+                    <button onclick="deleteKeyword('${escapeHtml(key)}')" class="btn btn-danger btn-sm">🗑️ Hapus</button>
+                </li>
+            `).join('');
+        }
+
+        function addKeyword() {
+            const key = document.getElementById('keywordKey').value.trim();
+            const value = document.getElementById('keywordValue').value.trim();
+
+            if (!key || !value) {
+                showToast('⚠️ Isi semua field!', 'error');
+                return;
+            }
+
+            const data = getData();
+            if (!data.keywords) data.keywords = {};
+            data.keywords[key] = value;
+            saveData(data);
+
+            document.getElementById('keywordKey').value = '';
+            document.getElementById('keywordValue').value = '';
+            renderKeywordList();
+            document.getElementById('statKeywords').textContent = Object.keys(data.keywords).length;
+            showToast(`✅ Keyword "${key}" berhasil ditambahkan!`, 'success');
+        }
+
+        function deleteKeyword(key) {
+            if (!confirm(`Hapus keyword "${key}"?`)) return;
+            const data = getData();
+            delete data.keywords[key];
+            saveData(data);
+            renderKeywordList();
+            document.getElementById('statKeywords').textContent = Object.keys(data.keywords).length;
+            showToast(`🗑️ Keyword "${key}" dihapus`, 'info');
+        }
+
+        // ============================================================
+        // GREETINGS CRUD
+        // ============================================================
+        function renderGreetingList() {
+            const data = getData();
+            const list = document.getElementById('greetingList');
+            const keys = Object.keys(data.greetings || {});
+
+            if (keys.length === 0) {
+                list.innerHTML = '<li><span class="empty">Belum ada greeting. Tambahkan di atas!</span></li>';
+                return;
+            }
+
+            list.innerHTML = keys.map(key => `
+                <li>
+                    <span class="item-text"><strong>${escapeHtml(key)}</strong>: ${escapeHtml(data.greetings[key])}</span>
+                    <button onclick="deleteGreeting('${escapeHtml(key)}')" class="btn btn-danger btn-sm">🗑️ Hapus</button>
+                </li>
+            `).join('');
+        }
+
+        function addGreeting() {
+            const key = document.getElementById('greetingKey').value.trim();
+            const value = document.getElementById('greetingValue').value.trim();
+
+            if (!key || !value) {
+                showToast('⚠️ Isi semua field!', 'error');
+                return;
+            }
+
+            const data = getData();
+            if (!data.greetings) data.greetings = {};
+            data.greetings[key] = value;
+            saveData(data);
+
+            document.getElementById('greetingKey').value = '';
+            document.getElementById('greetingValue').value = '';
+            renderGreetingList();
+            document.getElementById('statGreetings').textContent = Object.keys(data.greetings).length;
+            showToast(`✅ Greeting "${key}" berhasil ditambahkan!`, 'success');
+        }
+
+        function deleteGreeting(key) {
+            if (!confirm(`Hapus greeting "${key}"?`)) return;
+            const data = getData();
+            delete data.greetings[key];
+            saveData(data);
+            renderGreetingList();
+            document.getElementById('statGreetings').textContent = Object.keys(data.greetings).length;
+            showToast(`🗑️ Greeting "${key}" dihapus`, 'info');
+        }
+
+        // ============================================================
+        // SETTINGS
+        // ============================================================
+        function renderSettings() {
+            const data = getData();
+            document.getElementById('defaultReply').value = data.settings?.defaultReply || '';
+        }
+
+        function saveSettings() {
+            const defaultReply = document.getElementById('defaultReply').value.trim();
+            if (!defaultReply) {
+                showToast('⚠️ Default Reply tidak boleh kosong!', 'error');
+                return;
+            }
+
+            const data = getData();
+            if (!data.settings) data.settings = {};
+            data.settings.defaultReply = defaultReply;
+            saveData(data);
+            showToast('✅ Pengaturan berhasil disimpan!', 'success');
+        }
+
+        // ============================================================
+        // TAB SWITCHING
+        // ============================================================
+        let currentTab = 'dashboard';
+
+        function switchTab(tab) {
+            currentTab = tab;
+
+            // Update sidebar
+            document.querySelectorAll('.sidebar-nav a').forEach(el => {
+                el.classList.remove('active');
+            });
+            document.querySelector(`.sidebar-nav a[data-tab="${tab}"]`)?.classList.add('active');
+
+            // Update panels
+            document.querySelectorAll('.tab-panel').forEach(el => {
+                el.classList.remove('active');
+            });
+            const panel = document.getElementById('tab-' + tab);
+            if (panel) panel.classList.add('active');
+
+            // Update title
+            const titles = {
+                dashboard: '📊 Dashboard',
+                keywords: '🔑 Keywords',
+                greetings: '👋 Greetings',
+                settings: '⚙️ Settings'
+            };
+            document.getElementById('pageTitle').textContent = titles[tab] || 'Dashboard';
+
+            // Refresh data on tab switch
+            if (tab === 'keywords') renderKeywordList();
+            if (tab === 'greetings') renderGreetingList();
+            if (tab === 'settings') renderSettings();
+
+            // Close mobile sidebar
+            document.getElementById('sidebar').classList.remove('open');
+        }
+
+        // ============================================================
+        // SIDEBAR TOGGLE (Mobile)
+        // ============================================================
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+        }
+
+        // Close sidebar when clicking outside on mobile
+        document.addEventListener('click', function(e) {
+            const sidebar = document.getElementById('sidebar');
+            const toggle = document.querySelector('.menu-toggle');
+            if (window.innerWidth <= 768 && sidebar.classList.contains('open')) {
+                if (!sidebar.contains(e.target) && !toggle.contains(e.target)) {
+                    sidebar.classList.remove('open');
+                }
+            }
+        });
+
+        // ============================================================
+        // TOAST NOTIFICATION
+        // ============================================================
+        function showToast(message, type = 'info') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = 'toast toast-' + type + ' show';
+            clearTimeout(toast._timer);
+            toast._timer = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 4000);
+        }
+
+        // ============================================================
+        // UTILITY
+        // ============================================================
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // ============================================================
+        // INIT
+        // ============================================================
+        (function init() {
+            const data = getData();
+
+            // Cek login status
+            if (data.isLoggedIn) {
+                showDashboard();
+            } else {
+                document.getElementById('loginPage').style.display = 'flex';
+                document.getElementById('dashboardPage').style.display = 'none';
+            }
+
+            // Auto-generate demo data if empty
+            if (Object.keys(data.keywords || {}).length === 0 && Object.keys(data.greetings || {}).length === 0) {
+                data.keywords = {
+                    'help': '📋 Daftar perintah:\n- help: Tampilkan bantuan\n- info: Info bot\n- kontak: Hubungi admin',
+                    'info': '🤖 REYZEN Bot v1.0\nBot WhatsApp untuk otomatisasi balasan',
+                    'kontak': '📞 Hubungi admin di: 08123456789',
+                    'pagi': '🌅 Selamat pagi! Semoga harimu menyenangkan 😊',
+                    'malam': '🌙 Selamat malam! Istirahat yang cukup ya 😴'
+                };
+                data.greetings = {
+                    'halo': '👋 Halo! Ada yang bisa saya bantu?',
+                    'hi': '👋 Hi! How can I help you?',
+                    'hey': '👋 Hey! Ada yang bisa saya bantu?',
+                    'assalamualaikum': 'Waalaikumsalam 🌙 Selamat datang di REYZEN Bot!'
+                };
+                data.settings = {
+                    defaultReply: 'Maaf, saya tidak mengerti pesan Anda. Ketik "help" untuk bantuan.'
+                };
+                saveData(data);
+            }
+
+            // Simulasi status online setelah 2 detik (demo)
+            setTimeout(() => {
+                const data2 = getData();
+                if (data2.botStatus === 'offline') {
+                    data2.botStatus = 'online';
+                    saveData(data2);
+                    renderAll();
+                }
+            }, 1500);
+        })();
+
+        // Handle Enter key on login
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && document.getElementById('loginPage').style.display !== 'none') {
+                document.getElementById('loginForm').dispatchEvent(new Event('submit'));
+            }
+        });
+
+        console.log('🤖 REYZEN Bot v1.0 - Single File Version');
+        console.log('📱 Login: admin / reyzen123');
+        console.log('💾 Data tersimpan di localStorage');
+    </script>
+
+</body>
+</html>

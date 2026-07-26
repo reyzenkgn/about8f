@@ -1,0 +1,2069 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portofolio Class 8F</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        /* ===== ROOT VARIABLES ===== */
+        :root {
+            --bg-body: #f6f9fc;
+            --bg-card: rgba(255, 255, 255, 0.85);
+            --bg-card-hover: rgba(255, 255, 255, 0.95);
+            --text-primary: #1f2a36;
+            --text-secondary: #3e4d5e;
+            --text-muted: #5a6b79;
+            --border-light: rgba(160, 140, 120, 0.15);
+            --shadow-card: 0 30px 50px rgba(0, 20, 30, 0.15);
+            --shadow-hover: 0 16px 30px rgba(80, 60, 40, 0.08);
+            --avatar-bg: #eef3f7;
+            --avatar-hover: #e3d9cc;
+            --role-bg: #eae3da;
+            --role-text: #7a6a58;
+            --walas-bg: linear-gradient(135deg, #f5efe8, #ede4d8);
+            --walas-border: #dccfc0;
+            --input-bg: #faf8f6;
+            --input-border: #d0c8be;
+            --btn-primary: #1f2a36;
+            --btn-primary-hover: #2f3e4b;
+            --btn-register: #b68b5a;
+            --btn-register-hover: #a07a4d;
+            --btn-wa: #25D366;
+            --btn-wa-hover: #20b85f;
+            --dev-bg: #23313e;
+            --dev-text: #f5e7d9;
+            --status-bg: #1f2a36;
+            --status-text: #f5efe8;
+            --modal-overlay: rgba(20, 30, 40, 0.5);
+            --modal-bg: white;
+            --close-color: #7a8a99;
+            --close-hover: #1f2a36;
+            --error-color: #d9534f;
+            --success-color: #5cb85c;
+            --social-bg: rgba(0, 0, 0, 0.03);
+            --social-hover: #d6cbbc;
+            --ig-hover: #d62976;
+            --tt-hover: #000;
+            --wa-hover: #25D366;
+            --footer-border: rgba(120, 100, 80, 0.08);
+            --badge-bg: rgba(30, 40, 50, 0.8);
+            --badge-border: rgba(255, 215, 120, 0.2);
+            --nav-bg: rgba(255, 255, 255, 0.3);
+            --nav-hover: rgba(30, 40, 50, 0.06);
+            --profil-bg: rgba(255, 255, 255, 0.7);
+            --profil-border: rgba(255, 255, 255, 0.7);
+            --sub-bg: rgba(200, 180, 150, 0.15);
+            --sub-border: rgba(180, 160, 130, 0.2);
+            --dev-notice-bg: rgba(45, 55, 65, 0.04);
+            --dev-notice-border: rgba(180, 160, 140, 0.15);
+            --class-name-bg: rgba(255, 255, 255, 0.6);
+            --gold: #b8863d;
+            --gold-light: #b68b5a;
+            --transition: all 0.3s ease;
+            --chat-bg: rgba(255, 255, 255, 0.6);
+            --chat-own: #d4e8ff;
+            --chat-other: #f0f0f0;
+            --chat-text: #1f2a36;
+            --music-bg: rgba(0, 0, 0, 0.05);
+            --music-hover: rgba(0, 0, 0, 0.08);
+            --player-bg: rgba(255, 255, 255, 0.9);
+            --control-bg: rgba(255, 255, 255, 0.7);
+            --control-border: rgba(160, 140, 120, 0.2);
+        }
+
+        /* ===== TEMA GELAP ===== */
+        [data-theme="dark"] {
+            --bg-body: #12181f;
+            --bg-card: rgba(30, 40, 50, 0.9);
+            --bg-card-hover: rgba(40, 52, 64, 0.95);
+            --text-primary: #e8edf2;
+            --text-secondary: #b8c4d0;
+            --text-muted: #8a9aa8;
+            --border-light: rgba(200, 180, 160, 0.1);
+            --shadow-card: 0 30px 50px rgba(0, 0, 0, 0.4);
+            --shadow-hover: 0 16px 30px rgba(0, 0, 0, 0.3);
+            --avatar-bg: #2a3a48;
+            --avatar-hover: #3a4a58;
+            --role-bg: #2a3a48;
+            --role-text: #b8a48a;
+            --walas-bg: linear-gradient(135deg, #2a3a48, #1f2a36);
+            --walas-border: #3a4a58;
+            --input-bg: #1a2630;
+            --input-border: #3a4a58;
+            --btn-primary: #4a5a68;
+            --btn-primary-hover: #5a6a78;
+            --btn-register: #b68b5a;
+            --btn-register-hover: #c89b6a;
+            --btn-wa: #25D366;
+            --btn-wa-hover: #30d975;
+            --dev-bg: #2a3a48;
+            --dev-text: #e8edf2;
+            --status-bg: #2a3a48;
+            --status-text: #e8edf2;
+            --modal-overlay: rgba(0, 0, 0, 0.7);
+            --modal-bg: #1a2630;
+            --close-color: #8a9aa8;
+            --close-hover: #e8edf2;
+            --error-color: #f06a6a;
+            --success-color: #6fcf97;
+            --social-bg: rgba(255, 255, 255, 0.05);
+            --social-hover: #3a4a58;
+            --ig-hover: #d62976;
+            --tt-hover: #fff;
+            --wa-hover: #25D366;
+            --footer-border: rgba(200, 180, 160, 0.06);
+            --badge-bg: rgba(40, 52, 64, 0.9);
+            --badge-border: rgba(255, 215, 120, 0.15);
+            --nav-bg: rgba(30, 40, 50, 0.3);
+            --nav-hover: rgba(255, 255, 255, 0.05);
+            --profil-bg: rgba(30, 40, 50, 0.7);
+            --profil-border: rgba(255, 255, 255, 0.05);
+            --sub-bg: rgba(200, 180, 150, 0.08);
+            --sub-border: rgba(180, 160, 130, 0.1);
+            --dev-notice-bg: rgba(255, 255, 255, 0.03);
+            --dev-notice-border: rgba(180, 160, 140, 0.08);
+            --class-name-bg: rgba(30, 40, 50, 0.8);
+            --gold: #d4a05a;
+            --gold-light: #c89b6a;
+            --chat-bg: rgba(30, 40, 50, 0.6);
+            --chat-own: #2a4a6a;
+            --chat-other: #3a4a5a;
+            --chat-text: #e8edf2;
+            --music-bg: rgba(255, 255, 255, 0.05);
+            --music-hover: rgba(255, 255, 255, 0.1);
+            --player-bg: rgba(30, 40, 50, 0.9);
+            --control-bg: rgba(30, 40, 50, 0.7);
+            --control-border: rgba(200, 180, 160, 0.1);
+        }
+
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            background: var(--bg-body);
+            min-height: 100vh;
+            padding: 20px;
+            transition: var(--transition);
+        }
+
+        /* ===== LOADING SCREEN ===== */
+        #loadingScreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-body);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.8s ease;
+        }
+        #loadingScreen.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        #loadingScreen .loader {
+            width: 70px;
+            height: 70px;
+            border: 6px solid var(--border-light);
+            border-top-color: var(--gold);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        #loadingScreen h1 {
+            color: var(--gold);
+            font-size: 2.8rem;
+            margin-top: 24px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-shadow: 0 0 30px rgba(184, 134, 61, 0.2);
+        }
+        #loadingScreen h1 i {
+            color: var(--gold-light);
+        }
+        #loadingScreen p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-top: 8px;
+            letter-spacing: 1px;
+        }
+        #loadingScreen .skip-btn {
+            margin-top: 30px;
+            padding: 12px 40px;
+            border-radius: 60px;
+            background: var(--btn-primary);
+            color: white;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: inherit;
+            letter-spacing: 0.5px;
+        }
+        #loadingScreen .skip-btn:hover {
+            background: var(--btn-primary-hover);
+            transform: scale(1.05);
+        }
+        #loadingScreen .loader-text {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            margin-top: 12px;
+            opacity: 0.7;
+        }
+
+        .container {
+            max-width: 960px;
+            width: 100%;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .card {
+            width: 100%;
+            background: var(--bg-card);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 48px 48px 40px 40px;
+            box-shadow: var(--shadow-card);
+            padding: 36px 32px 40px;
+            transition: var(--transition);
+            border: 1px solid var(--profil-border);
+        }
+
+        /* ===== NAVBAR ===== */
+        .top-nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 12px 18px;
+            margin-bottom: 28px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-light);
+            transition: var(--transition);
+        }
+
+        .top-nav .nav-left {
+            margin-right: auto;
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            letter-spacing: 0.3px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition);
+        }
+        .top-nav .nav-left i {
+            color: var(--gold-light);
+        }
+
+        .top-nav a,
+        .top-nav button {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 6px 14px;
+            border-radius: 40px;
+            transition: var(--transition);
+            background: var(--nav-bg);
+            border: 1px solid transparent;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .top-nav a i,
+        .top-nav button i {
+            font-size: 0.95rem;
+        }
+
+        .top-nav a:hover,
+        .top-nav button:hover {
+            background: var(--nav-hover);
+            border-color: var(--gold-light);
+        }
+
+        .top-nav a.login-btn {
+            background: var(--btn-primary);
+            color: #f5efe8;
+            border-color: var(--btn-primary);
+        }
+        .top-nav a.login-btn:hover {
+            background: var(--btn-primary-hover);
+            border-color: var(--btn-primary-hover);
+        }
+
+        .top-nav a.register-btn {
+            background: var(--btn-register);
+            color: white;
+            border-color: var(--btn-register);
+        }
+        .top-nav a.register-btn:hover {
+            background: var(--btn-register-hover);
+            border-color: var(--btn-register-hover);
+        }
+
+        .top-nav a.feedback-btn {
+            background: var(--btn-wa);
+            color: white;
+            border-color: var(--btn-wa);
+        }
+        .top-nav a.feedback-btn:hover {
+            background: var(--btn-wa-hover);
+            border-color: var(--btn-wa-hover);
+        }
+
+        .top-nav .profile-btn {
+            background: var(--gold-light);
+            color: white;
+            border-color: var(--gold-light);
+        }
+        .top-nav .profile-btn:hover {
+            background: var(--btn-register-hover);
+            border-color: var(--btn-register-hover);
+        }
+
+        .top-nav .logout-btn {
+            background: #d9534f;
+            color: white;
+            border-color: #d9534f;
+        }
+        .top-nav .logout-btn:hover {
+            background: #c9302c;
+            border-color: #c9302c;
+        }
+
+        .theme-toggle {
+            background: var(--nav-bg);
+            border: 1px solid var(--border-light);
+            color: var(--text-secondary);
+            padding: 6px 12px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition);
+        }
+        .theme-toggle:hover {
+            background: var(--nav-hover);
+            border-color: var(--gold-light);
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .hero .badge-dev {
+            background: var(--badge-bg);
+            color: var(--dev-text);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            padding: 8px 18px;
+            border-radius: 100px;
+            display: inline-block;
+            margin-bottom: 16px;
+            backdrop-filter: blur(4px);
+            border: 1px solid var(--badge-border);
+            transition: var(--transition);
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+            transition: var(--transition);
+        }
+
+        .hero h1 i {
+            color: var(--gold);
+            margin-right: 8px;
+            font-size: 2.8rem;
+            transition: var(--transition);
+        }
+
+        .hero .sub-welcome {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            background: var(--sub-bg);
+            padding: 6px 20px;
+            border-radius: 40px;
+            display: inline-block;
+            backdrop-filter: blur(2px);
+            margin-top: 2px;
+            font-weight: 400;
+            border: 1px solid var(--sub-border);
+            transition: var(--transition);
+        }
+
+        /* ===== PROFIL GRID ===== */
+        .profil-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+            margin: 36px 0 30px;
+        }
+
+        .profil-item {
+            background: var(--profil-bg);
+            padding: 24px 16px 20px;
+            border-radius: 28px;
+            text-align: center;
+            border: 1px solid var(--profil-border);
+            transition: var(--transition);
+            backdrop-filter: blur(2px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .profil-item:hover {
+            transform: translateY(-4px);
+            background: var(--bg-card-hover);
+            border-color: var(--gold-light);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .profil-item .avatar {
+            font-size: 3.4rem;
+            color: var(--text-secondary);
+            background: var(--avatar-bg);
+            width: 80px;
+            height: 80px;
+            line-height: 80px;
+            border-radius: 60px;
+            margin: 0 auto 12px;
+            transition: var(--transition);
+        }
+
+        .profil-item:hover .avatar {
+            background: var(--avatar-hover);
+            color: var(--text-primary);
+        }
+
+        .profil-item .role {
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--role-text);
+            background: var(--role-bg);
+            display: inline-block;
+            padding: 3px 14px;
+            border-radius: 30px;
+            margin-bottom: 10px;
+            transition: var(--transition);
+        }
+
+        .profil-item .name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+            transition: var(--transition);
+        }
+
+        .profil-item .detail {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 400;
+            border-top: 1px solid var(--border-light);
+            padding-top: 8px;
+            margin-top: 6px;
+            width: 100%;
+            transition: var(--transition);
+        }
+
+        .profil-item .detail i {
+            color: var(--gold-light);
+            margin-right: 6px;
+            width: 18px;
+        }
+
+        .walas-box {
+            background: var(--walas-bg);
+            border: 1px solid var(--walas-border);
+        }
+        .walas-box .avatar {
+            background: var(--role-bg);
+            color: var(--role-text);
+        }
+
+        /* ===== SOCIAL LINKS ===== */
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+
+        .social-links a {
+            color: var(--text-secondary);
+            background: var(--social-bg);
+            width: 38px;
+            height: 38px;
+            border-radius: 30px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            text-decoration: none;
+            border: 1px solid var(--border-light);
+        }
+
+        .social-links a:hover {
+            background: var(--social-hover);
+            color: var(--text-primary);
+            transform: scale(1.05);
+            border-color: var(--gold-light);
+        }
+        .social-links a.ig:hover {
+            background: var(--ig-hover);
+            color: white;
+            border-color: var(--ig-hover);
+        }
+        .social-links a.tt:hover {
+            background: var(--tt-hover);
+            color: white;
+            border-color: var(--tt-hover);
+        }
+        .social-links a.wa:hover {
+            background: var(--wa-hover);
+            color: white;
+            border-color: var(--wa-hover);
+        }
+
+        /* ===== DEVELOPMENT NOTICE ===== */
+        .dev-notice {
+            background: var(--dev-notice-bg);
+            border-radius: 60px;
+            padding: 18px 22px;
+            margin: 20px 0 18px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px 20px;
+            backdrop-filter: blur(2px);
+            border: 1px solid var(--dev-notice-border);
+            transition: var(--transition);
+        }
+
+        .dev-notice .dev-icon {
+            background: var(--dev-bg);
+            color: var(--dev-text);
+            padding: 5px 16px 5px 14px;
+            border-radius: 60px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition);
+        }
+        .dev-notice .dev-icon i {
+            font-size: 1rem;
+            color: var(--gold-light);
+        }
+
+        .dev-notice .class-name {
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: var(--text-primary);
+            background: var(--class-name-bg);
+            padding: 2px 18px;
+            border-radius: 40px;
+            backdrop-filter: blur(2px);
+            transition: var(--transition);
+        }
+        .dev-notice .class-name i {
+            color: var(--gold-light);
+            margin-right: 6px;
+        }
+
+        .whatsapp-link {
+            background: var(--btn-wa);
+            color: white;
+            padding: 8px 20px 8px 18px;
+            border-radius: 60px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 10px rgba(37, 211, 102, 0.2);
+        }
+        .whatsapp-link:hover {
+            background: var(--btn-wa-hover);
+            transform: scale(1.02);
+            color: white;
+        }
+        .whatsapp-link i {
+            font-size: 1.1rem;
+        }
+
+        .status-dev {
+            text-align: center;
+            margin: 6px 0 4px;
+        }
+        .status-dev span {
+            background: var(--status-bg);
+            color: var(--status-text);
+            padding: 6px 22px;
+            border-radius: 60px;
+            font-size: 0.8rem;
+            letter-spacing: 0.3px;
+            display: inline-block;
+            backdrop-filter: blur(2px);
+            opacity: 0.8;
+            transition: var(--transition);
+        }
+        .status-dev span i {
+            margin-right: 8px;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer-note {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--footer-border);
+            padding-top: 18px;
+            letter-spacing: 0.2px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px 20px;
+            transition: var(--transition);
+        }
+        .footer-note span i {
+            color: var(--gold-light);
+            margin-right: 4px;
+        }
+
+        .credit-by {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            letter-spacing: 0.4px;
+            opacity: 0.7;
+            transition: var(--transition);
+        }
+        .credit-by i {
+            color: var(--gold-light);
+            margin: 0 4px;
+        }
+
+        /* ===== CHAT ===== */
+        .chat-section {
+            background: var(--bg-card);
+            backdrop-filter: blur(8px);
+            border-radius: 40px;
+            padding: 28px 32px 32px;
+            border: 1px solid var(--profil-border);
+            box-shadow: var(--shadow-card);
+            transition: var(--transition);
+        }
+
+        .chat-section h3 {
+            color: var(--text-primary);
+            font-size: 1.2rem;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .chat-section h3 i {
+            color: var(--gold-light);
+        }
+
+        .chat-box {
+            background: var(--chat-bg);
+            border-radius: 24px;
+            padding: 16px;
+            height: 200px;
+            overflow-y: auto;
+            margin-bottom: 16px;
+            border: 1px solid var(--border-light);
+            transition: var(--transition);
+        }
+
+        .chat-message {
+            padding: 8px 14px;
+            margin-bottom: 8px;
+            border-radius: 18px;
+            max-width: 80%;
+            word-wrap: break-word;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .chat-message .chat-user {
+            font-weight: 600;
+            font-size: 0.75rem;
+            color: var(--gold-light);
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .chat-message .chat-time {
+            font-size: 0.6rem;
+            color: var(--text-muted);
+            margin-left: 8px;
+        }
+
+        .chat-message.own {
+            background: var(--chat-own);
+            color: var(--chat-text);
+            margin-left: auto;
+            border-bottom-right-radius: 4px;
+        }
+
+        .chat-message.other {
+            background: var(--chat-other);
+            color: var(--chat-text);
+            margin-right: auto;
+            border-bottom-left-radius: 4px;
+        }
+
+        .chat-input-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .chat-input-group input {
+            flex: 1;
+            padding: 10px 18px;
+            border-radius: 30px;
+            border: 1px solid var(--input-border);
+            background: var(--input-bg);
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            transition: var(--transition);
+            outline: none;
+            min-width: 150px;
+        }
+        .chat-input-group input:focus {
+            border-color: var(--gold-light);
+            box-shadow: 0 0 0 3px rgba(182, 139, 90, 0.15);
+        }
+
+        .chat-input-group button {
+            padding: 10px 24px;
+            border-radius: 30px;
+            background: var(--btn-primary);
+            color: white;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .chat-input-group button:hover {
+            background: var(--btn-primary-hover);
+        }
+
+        /* ===== MUSIC PLAYER ===== */
+        .music-section {
+            background: var(--bg-card);
+            backdrop-filter: blur(8px);
+            border-radius: 40px;
+            padding: 28px 32px 32px;
+            border: 1px solid var(--profil-border);
+            box-shadow: var(--shadow-card);
+            transition: var(--transition);
+        }
+
+        .music-section h3 {
+            color: var(--text-primary);
+            font-size: 1.2rem;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .music-section h3 i {
+            color: var(--gold-light);
+        }
+
+        .music-player {
+            background: var(--player-bg);
+            border-radius: 20px;
+            padding: 16px 20px;
+            margin-bottom: 16px;
+            border: 1px solid var(--border-light);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .music-player .now-playing {
+            flex: 1;
+            min-width: 120px;
+        }
+        .music-player .now-playing .song-title {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        .music-player .now-playing .song-artist {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .music-player .controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .music-player .controls button {
+            background: var(--btn-primary);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .music-player .controls button:hover {
+            background: var(--btn-primary-hover);
+            transform: scale(1.05);
+        }
+        .music-player .controls button.active-play {
+            background: var(--gold-light);
+        }
+
+        .music-player .progress-bar {
+            flex: 2;
+            min-width: 100px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .music-player .progress-bar input[type="range"] {
+            flex: 1;
+            -webkit-appearance: none;
+            height: 4px;
+            border-radius: 2px;
+            background: var(--border-light);
+            outline: none;
+            transition: var(--transition);
+        }
+        .music-player .progress-bar input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--gold-light);
+            cursor: pointer;
+        }
+        .music-player .progress-bar span {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            min-width: 40px;
+        }
+
+        .playlist {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 10px;
+        }
+
+        .playlist-item {
+            background: var(--music-bg);
+            padding: 12px 16px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 1px solid transparent;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .playlist-item:hover {
+            background: var(--music-hover);
+            border-color: var(--gold-light);
+            transform: translateY(-2px);
+        }
+        .playlist-item.active {
+            border-color: var(--gold);
+            background: var(--music-hover);
+        }
+        .playlist-item .play-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--btn-primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            flex-shrink: 0;
+            transition: var(--transition);
+        }
+        .playlist-item:hover .play-icon {
+            background: var(--gold-light);
+        }
+        .playlist-item .playlist-info {
+            flex: 1;
+            min-width: 0;
+        }
+        .playlist-item .playlist-info .pl-title {
+            font-weight: 500;
+            color: var(--text-primary);
+            font-size: 0.85rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .playlist-item .playlist-info .pl-artist {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+        }
+
+        /* ===== CONTROL PANEL ===== */
+        .control-panel {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .control-item {
+            background: var(--control-bg);
+            border-radius: 16px;
+            padding: 14px 16px;
+            border: 1px solid var(--control-border);
+            transition: var(--transition);
+            text-align: center;
+        }
+        .control-item i {
+            font-size: 1.5rem;
+            color: var(--gold-light);
+            display: block;
+            margin-bottom: 4px;
+        }
+        .control-item .label {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .control-item .value {
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+        }
+
+        /* ===== MODAL ===== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--modal-overlay);
+            backdrop-filter: blur(4px);
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+            transition: var(--transition);
+        }
+        .modal-overlay.show {
+            display: flex;
+        }
+        .modal-box {
+            background: var(--modal-bg);
+            border-radius: 40px;
+            padding: 36px 32px 32px;
+            max-width: 420px;
+            width: 90%;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.2);
+            position: relative;
+            animation: fadeUp 0.25s ease;
+            transition: var(--transition);
+            border: 1px solid var(--border-light);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        @keyframes fadeUp {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .modal-box .close-modal {
+            position: absolute;
+            top: 16px;
+            right: 20px;
+            font-size: 1.4rem;
+            cursor: pointer;
+            color: var(--close-color);
+            transition: var(--transition);
+            background: none;
+            border: none;
+        }
+        .modal-box .close-modal:hover {
+            color: var(--close-hover);
+        }
+        .modal-box h2 {
+            font-size: 1.5rem;
+            margin-bottom: 6px;
+            color: var(--text-primary);
+            transition: var(--transition);
+        }
+        .modal-box h2 i {
+            color: var(--gold-light);
+        }
+        .modal-box p.sub {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 22px;
+            transition: var(--transition);
+        }
+        .modal-box label {
+            font-weight: 500;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            display: block;
+            margin-top: 14px;
+            margin-bottom: 4px;
+            transition: var(--transition);
+        }
+        .modal-box input {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 30px;
+            border: 1px solid var(--input-border);
+            background: var(--input-bg);
+            font-size: 0.95rem;
+            transition: var(--transition);
+            outline: none;
+            color: var(--text-primary);
+        }
+        .modal-box input:focus {
+            border-color: var(--gold-light);
+            box-shadow: 0 0 0 3px rgba(182, 139, 90, 0.15);
+        }
+        .modal-box .submit-btn {
+            width: 100%;
+            margin-top: 24px;
+            padding: 12px;
+            border-radius: 60px;
+            background: var(--btn-primary);
+            color: white;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .modal-box .submit-btn:hover {
+            background: var(--btn-primary-hover);
+        }
+        .modal-box .submit-btn.register-submit {
+            background: var(--btn-register);
+        }
+        .modal-box .submit-btn.register-submit:hover {
+            background: var(--btn-register-hover);
+        }
+        .modal-box .submit-btn.success-btn {
+            background: var(--success-color);
+        }
+        .modal-box .submit-btn.success-btn:hover {
+            background: #4cae4c;
+        }
+        .modal-box .switch-form {
+            text-align: center;
+            margin-top: 14px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            transition: var(--transition);
+        }
+        .modal-box .switch-form a {
+            color: var(--gold-light);
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        .modal-box .switch-form a:hover {
+            text-decoration: underline;
+        }
+        .error-msg {
+            color: var(--error-color);
+            font-size: 0.8rem;
+            margin-top: 4px;
+            display: none;
+            transition: var(--transition);
+        }
+        .error-msg.show {
+            display: block;
+        }
+        .success-msg {
+            color: var(--success-color);
+            font-size: 0.8rem;
+            margin-top: 4px;
+            display: none;
+            transition: var(--transition);
+        }
+        .success-msg.show {
+            display: block;
+        }
+
+        .profile-info {
+            background: var(--chat-bg);
+            padding: 16px;
+            border-radius: 20px;
+            margin: 10px 0;
+            border: 1px solid var(--border-light);
+        }
+        .profile-info p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin: 4px 0;
+        }
+        .profile-info p strong {
+            color: var(--text-primary);
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid var(--border-light);
+            margin: 16px 0;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 600px) {
+            .card,
+            .chat-section,
+            .music-section {
+                padding: 24px 18px;
+            }
+            .hero h1 {
+                font-size: 2.4rem;
+            }
+            .hero h1 i {
+                font-size: 2.2rem;
+            }
+            .profil-grid {
+                grid-template-columns: 1fr;
+                max-width: 320px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .dev-notice {
+                flex-direction: column;
+                align-items: center;
+            }
+            .whatsapp-link {
+                width: 100%;
+                justify-content: center;
+            }
+            .top-nav {
+                justify-content: center;
+            }
+            .top-nav .nav-left {
+                margin-right: 0;
+                width: 100%;
+                justify-content: center;
+                margin-bottom: 4px;
+            }
+            .chat-input-group {
+                flex-direction: column;
+            }
+            .chat-input-group input {
+                width: 100%;
+            }
+            .chat-input-group button {
+                width: 100%;
+                justify-content: center;
+            }
+            .music-player {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .music-player .controls {
+                justify-content: center;
+            }
+            .music-player .progress-bar {
+                width: 100%;
+            }
+            .playlist {
+                grid-template-columns: 1fr;
+            }
+            .control-panel {
+                grid-template-columns: 1fr 1fr;
+            }
+            #loadingScreen h1 {
+                font-size: 2rem;
+            }
+        }
+        @media (max-width: 420px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .modal-box {
+                padding: 28px 20px 24px;
+            }
+            .control-panel {
+                grid-template-columns: 1fr;
+            }
+            #loadingScreen h1 {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== LOADING SCREEN ===== -->
+    <div id="loadingScreen">
+        <div class="loader"></div>
+        <h1><i class="fas fa-users-class"></i> welcome to 8.6</h1>
+        <p>Portofolio Class • by: seseorang</p>
+        <div class="loader-text">⏳ Memuat...</div>
+        <button class="skip-btn" id="skipLoadingBtn"><i class="fas fa-forward"></i> Skip</button>
+    </div>
+
+    <div class="container" id="mainContent" style="display:none;">
+
+        <!-- ===== MAIN CARD ===== -->
+        <div class="card">
+
+            <!-- ===== NAVBAR ===== -->
+            <div class="top-nav" id="mainNav">
+                <span class="nav-left"><i class="fas fa-users-class"></i> 8F Portfolio</span>
+                <button class="theme-toggle" id="themeToggle" title="Ganti tema">
+                    <i class="fas fa-moon" id="themeIcon"></i>
+                    <span id="themeLabel">Gelap</span>
+                </button>
+                <div id="authButtons">
+                    <a href="#" class="login-btn" id="openLoginBtn"><i class="fas fa-sign-in-alt"></i> Login</a>
+                    <a href="#" class="register-btn" id="openRegisterBtn"><i class="fas fa-user-plus"></i> Daftar</a>
+                </div>
+                <div id="userButtons" style="display:none;">
+                    <a href="#" class="profile-btn" id="openProfileBtn"><i class="fas fa-user-circle"></i> <span id="navUsername">User</span></a>
+                    <a href="#" class="logout-btn" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                </div>
+                <a href="https://wa.me/628211383651?text=Halo%20saya%20ingin%20memberikan%20masukan%20untuk%20class%208F" target="_blank" class="feedback-btn"><i class="fas fa-paper-plane"></i> Kirim Masukan</a>
+            </div>
+
+            <!-- ===== HERO ===== -->
+            <div class="hero">
+                <div class="badge-dev">
+                    <i class="fas fa-code" style="margin-right: 6px;"></i> PORTFOLIO CLASS
+                </div>
+                <h1><i class="fas fa-users-class"></i> 8F</h1>
+                <div class="sub-welcome">
+                    <i class="fas fa-hand-peace" style="margin-right: 8px;"></i> WELCOME TO CLASS 8F
+                </div>
+            </div>
+
+            <!-- ===== PROFIL GRID ===== -->
+            <div class="profil-grid">
+
+                <div class="profil-item walas-box">
+                    <div class="avatar"><i class="fas fa-chalkboard-teacher"></i></div>
+                    <div class="role"><i class="fas fa-star" style="margin-right: 4px;"></i> WALI KELAS</div>
+                    <div class="name">Bu Sentari</div>
+                    <div class="detail"><i class="fas fa-user-graduate"></i> Guru pembimbing 8F</div>
+                    <div class="social-links">
+                        <a href="#" class="ig" title="Instagram @bu_sentari"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="tt" title="TikTok @bu_sentari"><i class="fab fa-tiktok"></i></a>
+                        <a href="https://wa.me/628211383651" target="_blank" class="wa" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <div class="profil-item">
+                    <div class="avatar"><i class="fas fa-user-tie"></i></div>
+                    <div class="role"><i class="fas fa-crown" style="margin-right: 4px;"></i> KETUA</div>
+                    <div class="name">Galih</div>
+                    <div class="detail"><i class="fas fa-handshake"></i> Ketua kelas 8F</div>
+                    <div class="social-links">
+                        <a href="#" class="ig" title="Instagram @galih_8f"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="tt" title="TikTok @galih_8f"><i class="fab fa-tiktok"></i></a>
+                        <a href="https://wa.me/628211383651" target="_blank" class="wa" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <div class="profil-item">
+                    <div class="avatar"><i class="fas fa-user-friends"></i></div>
+                    <div class="role"><i class="fas fa-hand-peace"></i> WAKIL KETUA</div>
+                    <div class="name">Syafiqa</div>
+                    <div class="detail"><i class="fas fa-heart" style="color: #b5736b;"></i> Wakil ketua 8F</div>
+                    <div class="social-links">
+                        <a href="#" class="ig" title="Instagram @syafiqa_8f"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="tt" title="TikTok @syafiqa_8f"><i class="fab fa-tiktok"></i></a>
+                        <a href="https://wa.me/628211383651" target="_blank" class="wa" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== DEVELOPMENT NOTICE ===== -->
+            <div class="dev-notice">
+                <span class="dev-icon"><i class="fas fa-tools"></i> DEVELOPMENT</span>
+                <span class="class-name"><i class="fas fa-tag"></i> class 8.6</span>
+                <span style="display: inline-flex; align-items: center; gap: 6px; color: var(--text-secondary);">
+                    <i class="fas fa-phone-alt" style="color: var(--gold-light);"></i>
+                    <span style="font-weight: 500;">+62 821 1383 651</span>
+                </span>
+                <a href="https://wa.me/628211383651" target="_blank" class="whatsapp-link">
+                    <i class="fab fa-whatsapp"></i> WA Pemilik
+                </a>
+            </div>
+
+            <!-- ===== STATUS ===== -->
+            <div class="status-dev">
+                <span><i class="fas fa-hourglass-half"></i> #WEB MASIH DALAM TAHAP DEVELOPMENT</span>
+            </div>
+
+            <!-- ===== FOOTER ===== -->
+            <div class="footer-note">
+                <span><i class="fas fa-school"></i> Kelas 8F • 2026</span>
+                <span><i class="fas fa-users"></i> Portofolio class</span>
+                <span><i class="fas fa-crown"></i> Galih & Syafiqa</span>
+            </div>
+            <div class="credit-by">
+                <i class="fas fa-pen-fancy"></i> by: seseorang <i class="fas fa-heart" style="color: var(--gold-light); font-size: 0.7rem;"></i>
+            </div>
+
+        </div>
+
+        <!-- ===== CONTROL PANEL ===== -->
+        <div class="card">
+            <h3 style="color:var(--text-primary); margin-bottom:16px; display:flex; align-items:center; gap:10px;">
+                <i class="fas fa-sliders-h" style="color:var(--gold-light);"></i> Kontrol Panel
+            </h3>
+            <div class="control-panel">
+                <div class="control-item">
+                    <i class="fas fa-desktop"></i>
+                    <div class="label">Device</div>
+                    <div class="value" id="deviceInfo">-</div>
+                </div>
+                <div class="control-item">
+                    <i class="fas fa-battery-three-quarters"></i>
+                    <div class="label">Baterai</div>
+                    <div class="value" id="batteryInfo">-</div>
+                </div>
+                <div class="control-item">
+                    <i class="fas fa-user"></i>
+                    <div class="label">Nama</div>
+                    <div class="value" id="userNameDisplay">-</div>
+                </div>
+                <div class="control-item">
+                    <i class="fas fa-clock"></i>
+                    <div class="label">Waktu</div>
+                    <div class="value" id="timeDisplay">-</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== MUSIC PLAYER ===== -->
+        <div class="music-section">
+            <h3><i class="fas fa-music"></i> Music Player <span style="font-size:0.7rem;color:var(--text-muted);font-weight:400;">🎧 DJ Class 8F</span></h3>
+            <div class="music-player" id="musicPlayer">
+                <div class="now-playing">
+                    <div class="song-title" id="nowPlayingTitle">Memuat Lagu...</div>
+                    <div class="song-artist" id="nowPlayingArtist">-</div>
+                </div>
+                <div class="controls">
+                    <button id="prevBtn" title="Previous"><i class="fas fa-step-backward"></i></button>
+                    <button id="playBtn" title="Play/Pause"><i class="fas fa-play"></i></button>
+                    <button id="nextBtn" title="Next"><i class="fas fa-step-forward"></i></button>
+                </div>
+                <div class="progress-bar">
+                    <span id="currentTime">0:00</span>
+                    <input type="range" id="progressSlider" min="0" max="100" value="0" />
+                    <span id="durationTime">0:00</span>
+                </div>
+            </div>
+            <div class="playlist" id="playlistContainer"></div>
+        </div>
+
+        <!-- ===== CHAT SECTION ===== -->
+        <div class="chat-section">
+            <h3><i class="fas fa-comments"></i> Chat Global Class 8F</h3>
+            <div class="chat-box" id="chatBox"></div>
+            <div class="chat-input-group">
+                <input type="text" id="chatInput" placeholder="Tulis pesan..." />
+                <button id="sendChatBtn"><i class="fas fa-paper-plane"></i> Kirim</button>
+            </div>
+            <div style="margin-top: 8px; font-size: 0.7rem; color: var(--text-muted); text-align: center;">
+                <i class="fas fa-info-circle"></i> Chat bersifat global, semua pengguna yang login dapat melihat
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ===== MODALS ===== -->
+    <!-- Login -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal-box">
+            <button class="close-modal" id="closeLoginBtn"><i class="fas fa-times"></i></button>
+            <h2><i class="fas fa-lock" style="margin-right:8px;"></i>Login</h2>
+            <p class="sub">Masuk ke dashboard class 8F</p>
+            <form id="loginForm" onsubmit="return false;">
+                <label for="loginUsername">Username</label>
+                <input type="text" id="loginUsername" placeholder="Masukkan username" />
+                <label for="loginPassword">Password</label>
+                <input type="password" id="loginPassword" placeholder="Masukkan password" />
+                <div class="error-msg" id="loginError">Username atau password salah!</div>
+                <button type="submit" class="submit-btn" id="loginSubmitBtn"><i class="fas fa-sign-in-alt" style="margin-right:8px;"></i>Masuk</button>
+                <div class="switch-form">Belum punya akun? <a id="switchToRegisterFromLogin">Daftar di sini</a></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register -->
+    <div class="modal-overlay" id="registerModal">
+        <div class="modal-box">
+            <button class="close-modal" id="closeRegisterBtn"><i class="fas fa-times"></i></button>
+            <h2><i class="fas fa-user-plus" style="margin-right:8px;"></i>Daftar Akun</h2>
+            <p class="sub">Buat akun baru untuk class 8F</p>
+            <form id="registerForm" onsubmit="return false;">
+                <label for="regUsername">Username</label>
+                <input type="text" id="regUsername" placeholder="Pilih username" />
+                <label for="regNama">Nama Lengkap</label>
+                <input type="text" id="regNama" placeholder="Masukkan nama lengkap" />
+                <label for="regKelas">Kelas</label>
+                <input type="text" id="regKelas" placeholder="Contoh: 8F" value="8F" />
+                <label for="regPassword">Password</label>
+                <input type="password" id="regPassword" placeholder="Buat password" />
+                <label for="regConfirmPassword">Konfirmasi Password</label>
+                <input type="password" id="regConfirmPassword" placeholder="Ulangi password" />
+                <div class="error-msg" id="registerError">Password dan konfirmasi tidak cocok!</div>
+                <button type="submit" class="submit-btn register-submit" id="registerSubmitBtn"><i class="fas fa-user-check" style="margin-right:8px;"></i>Daftar</button>
+                <div class="switch-form">Sudah punya akun? <a id="switchToLoginFromRegister">Login di sini</a></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Profile -->
+    <div class="modal-overlay" id="profileModal">
+        <div class="modal-box">
+            <button class="close-modal" id="closeProfileBtn"><i class="fas fa-times"></i></button>
+            <h2><i class="fas fa-user-circle" style="margin-right:8px;"></i>Profil Akun</h2>
+            <p class="sub">Kelola informasi akun Anda</p>
+            <div class="profile-info" id="profileInfo">
+                <p><strong>Username:</strong> <span id="profileUsername">-</span></p>
+                <p><strong>Nama:</strong> <span id="profileNama">-</span></p>
+                <p><strong>Kelas:</strong> <span id="profileKelas">-</span></p>
+            </div>
+            <hr />
+            <form id="changePasswordForm" onsubmit="return false;">
+                <label for="oldPassword">Password Lama</label>
+                <input type="password" id="oldPassword" placeholder="Masukkan password lama" />
+                <label for="newPassword">Password Baru</label>
+                <input type="password" id="newPassword" placeholder="Buat password baru" />
+                <label for="confirmNewPassword">Konfirmasi Password Baru</label>
+                <input type="password" id="confirmNewPassword" placeholder="Ulangi password baru" />
+                <div class="error-msg" id="profileError">Password lama salah atau konfirmasi tidak cocok!</div>
+                <div class="success-msg" id="profileSuccess">Password berhasil diubah!</div>
+                <button type="submit" class="submit-btn success-btn" id="changePasswordBtn"><i class="fas fa-key" style="margin-right:8px;"></i>Ganti Password</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        (function() {
+            // ===== LOADING SCREEN =====
+            const loadingScreen = document.getElementById('loadingScreen');
+            const mainContent = document.getElementById('mainContent');
+            const skipBtn = document.getElementById('skipLoadingBtn');
+            let loadingTimeout;
+
+            function showMainContent() {
+                loadingScreen.classList.add('hidden');
+                mainContent.style.display = 'block';
+                initApp();
+            }
+
+            loadingTimeout = setTimeout(showMainContent, 3000);
+
+            skipBtn.addEventListener('click', function() {
+                clearTimeout(loadingTimeout);
+                showMainContent();
+            });
+
+            // ===== APP INIT =====
+            function initApp() {
+                // ===== DOM =====
+                const loginModal = document.getElementById('loginModal');
+                const registerModal = document.getElementById('registerModal');
+                const profileModal = document.getElementById('profileModal');
+                const openLoginBtn = document.getElementById('openLoginBtn');
+                const openRegisterBtn = document.getElementById('openRegisterBtn');
+                const openProfileBtn = document.getElementById('openProfileBtn');
+                const closeLoginBtn = document.getElementById('closeLoginBtn');
+                const closeRegisterBtn = document.getElementById('closeRegisterBtn');
+                const closeProfileBtn = document.getElementById('closeProfileBtn');
+                const loginSubmit = document.getElementById('loginSubmitBtn');
+                const registerSubmit = document.getElementById('registerSubmitBtn');
+                const changePasswordBtn = document.getElementById('changePasswordBtn');
+                const switchToRegister = document.getElementById('switchToRegisterFromLogin');
+                const switchToLogin = document.getElementById('switchToLoginFromRegister');
+                const loginError = document.getElementById('loginError');
+                const registerError = document.getElementById('registerError');
+                const profileError = document.getElementById('profileError');
+                const profileSuccess = document.getElementById('profileSuccess');
+                const logoutBtn = document.getElementById('logoutBtn');
+
+                const loginUser = document.getElementById('loginUsername');
+                const loginPass = document.getElementById('loginPassword');
+                const regUser = document.getElementById('regUsername');
+                const regNama = document.getElementById('regNama');
+                const regKelas = document.getElementById('regKelas');
+                const regPass = document.getElementById('regPassword');
+                const regConfirm = document.getElementById('regConfirmPassword');
+                const oldPass = document.getElementById('oldPassword');
+                const newPass = document.getElementById('newPassword');
+                const confirmNewPass = document.getElementById('confirmNewPassword');
+
+                const authButtons = document.getElementById('authButtons');
+                const userButtons = document.getElementById('userButtons');
+                const navUsername = document.getElementById('navUsername');
+
+                const themeToggle = document.getElementById('themeToggle');
+                const themeIcon = document.getElementById('themeIcon');
+                const themeLabel = document.getElementById('themeLabel');
+
+                const chatBox = document.getElementById('chatBox');
+                const chatInput = document.getElementById('chatInput');
+                const sendChatBtn = document.getElementById('sendChatBtn');
+
+                // ===== THEME =====
+                let currentTheme = localStorage.getItem('theme') || 'light';
+
+                function applyTheme(theme) {
+                    document.documentElement.setAttribute('data-theme', theme);
+                    currentTheme = theme;
+                    localStorage.setItem('theme', theme);
+                    if (theme === 'dark') {
+                        themeIcon.className = 'fas fa-sun';
+                        themeLabel.textContent = 'Terang';
+                    } else {
+                        themeIcon.className = 'fas fa-moon';
+                        themeLabel.textContent = 'Gelap';
+                    }
+                }
+                applyTheme(currentTheme);
+                themeToggle.addEventListener('click', function() {
+                    applyTheme(currentTheme === 'light' ? 'dark' : 'light');
+                });
+
+                // ===== STORAGE =====
+                function getUsers() { return JSON.parse(localStorage.getItem('class8f_users') || '[]'); }
+
+                function saveUsers(users) { localStorage.setItem('class8f_users', JSON.stringify(users)); }
+
+                function getChats() { return JSON.parse(localStorage.getItem('class8f_chats') || '[]'); }
+
+                function saveChats(chats) { localStorage.setItem('class8f_chats', JSON.stringify(chats)); }
+
+                function getCurrentUser() {
+                    const data = localStorage.getItem('class8f_current_user');
+                    return data ? JSON.parse(data) : null;
+                }
+
+                function setCurrentUser(user) { localStorage.setItem('class8f_current_user', JSON.stringify(user)); }
+
+                function clearCurrentUser() { localStorage.removeItem('class8f_current_user'); }
+
+                // ===== UPDATE UI =====
+                function updateUI() {
+                    const user = getCurrentUser();
+                    if (user) {
+                        authButtons.style.display = 'none';
+                        userButtons.style.display = 'inline-flex';
+                        navUsername.textContent = user.nama || user.username;
+                        document.getElementById('userNameDisplay').textContent = user.nama || user.username;
+                    } else {
+                        authButtons.style.display = 'inline-flex';
+                        userButtons.style.display = 'none';
+                        document.getElementById('userNameDisplay').textContent = 'Guest';
+                    }
+                }
+
+                // ===== MODAL =====
+                function openModal(m) {
+                    m.classList.add('show');
+                    [loginError, registerError, profileError, profileSuccess].forEach(el => {
+                        if (el) el.classList.remove('show');
+                    });
+                }
+
+                function closeModal(m) { m.classList.remove('show'); }
+
+                openLoginBtn.addEventListener('click', e => { e.preventDefault();
+                    openModal(loginModal); });
+                openRegisterBtn.addEventListener('click', e => { e.preventDefault();
+                    openModal(registerModal); });
+                openProfileBtn.addEventListener('click', e => {
+                    e.preventDefault();
+                    const user = getCurrentUser();
+                    if (user) {
+                        document.getElementById('profileUsername').textContent = user.username;
+                        document.getElementById('profileNama').textContent = user.nama || '-';
+                        document.getElementById('profileKelas').textContent = user.kelas || '-';
+                        openModal(profileModal);
+                    }
+                });
+
+                closeLoginBtn.addEventListener('click', () => closeModal(loginModal));
+                loginModal.addEventListener('click', e => { if (e.target === loginModal) closeModal(loginModal); });
+                closeRegisterBtn.addEventListener('click', () => closeModal(registerModal));
+                registerModal.addEventListener('click', e => { if (e.target === registerModal) closeModal(registerModal); });
+                closeProfileBtn.addEventListener('click', () => closeModal(profileModal));
+                profileModal.addEventListener('click', e => { if (e.target === profileModal) closeModal(profileModal); });
+
+                switchToRegister.addEventListener('click', e => { e.preventDefault();
+                    closeModal(loginModal);
+                    openModal(registerModal); });
+                switchToLogin.addEventListener('click', e => { e.preventDefault();
+                    closeModal(registerModal);
+                    openModal(loginModal); });
+
+                // ===== LOGIN =====
+                loginSubmit.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const user = loginUser.value.trim();
+                    const pass = loginPass.value.trim();
+                    const users = getUsers();
+                    const found = users.find(u => u.username === user && u.password === pass);
+                    if (found) {
+                        setCurrentUser(found);
+                        updateUI();
+                        closeModal(loginModal);
+                        loginError.classList.remove('show');
+                        loginUser.value = '';
+                        loginPass.value = '';
+                        renderChats();
+                        alert('✅ Login berhasil! Selamat datang ' + (found.nama || found.username));
+                    } else {
+                        loginError.classList.add('show');
+                    }
+                });
+                document.getElementById('loginForm').addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter') { e.preventDefault();
+                        loginSubmit.click(); }
+                });
+
+                // ===== REGISTER =====
+                registerSubmit.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const user = regUser.value.trim();
+                    const nama = regNama.value.trim() || user;
+                    const kelas = regKelas.value.trim() || '8F';
+                    const pass = regPass.value.trim();
+                    const confirm = regConfirm.value.trim();
+                    if (pass !== confirm) { registerError.classList.add('show'); return; }
+                    if (user.length < 3 || pass.length < 3) { alert('⚠️ Username dan password minimal 3 karakter.'); return; }
+                    const users = getUsers();
+                    if (users.some(u => u.username === user)) { alert('⚠️ Username sudah terdaftar!'); return; }
+                    users.push({ username: user, password: pass, nama: nama, kelas: kelas });
+                    saveUsers(users);
+                    alert('✅ Pendaftaran berhasil! Silakan login.');
+                    registerError.classList.remove('show');
+                    closeModal(registerModal);
+                    regUser.value = '';
+                    regNama.value = '';
+                    regKelas.value = '8F';
+                    regPass.value = '';
+                    regConfirm.value = '';
+                    openModal(loginModal);
+                });
+                document.getElementById('registerForm').addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter') { e.preventDefault();
+                        registerSubmit.click(); }
+                });
+
+                // ===== CHANGE PASSWORD =====
+                changePasswordBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const user = getCurrentUser();
+                    if (!user) return;
+                    const old = oldPass.value.trim();
+                    const newPwd = newPass.value.trim();
+                    const confirmPwd = confirmNewPass.value.trim();
+                    if (old !== user.password) {
+                        profileError.textContent = 'Password lama salah!';
+                        profileError.classList.add('show');
+                        profileSuccess.classList.remove('show');
+                        return;
+                    }
+                    if (newPwd !== confirmPwd) {
+                        profileError.textContent = 'Konfirmasi password baru tidak cocok!';
+                        profileError.classList.add('show');
+                        profileSuccess.classList.remove('show');
+                        return;
+                    }
+                    if (newPwd.length < 3) {
+                        profileError.textContent = 'Password baru minimal 3 karakter!';
+                        profileError.classList.add('show');
+                        profileSuccess.classList.remove('show');
+                        return;
+                    }
+                    const users = getUsers();
+                    const idx = users.findIndex(u => u.username === user.username);
+                    if (idx !== -1) {
+                        users[idx].password = newPwd;
+                        saveUsers(users);
+                        user.password = newPwd;
+                        setCurrentUser(user);
+                        profileError.classList.remove('show');
+                        profileSuccess.classList.add('show');
+                        oldPass.value = '';
+                        newPass.value = '';
+                        confirmNewPass.value = '';
+                        setTimeout(() => profileSuccess.classList.remove('show'), 3000);
+                    }
+                });
+
+                // ===== LOGOUT =====
+                logoutBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    if (confirm('Yakin ingin logout?')) {
+                        clearCurrentUser();
+                        updateUI();
+                        renderChats();
+                    }
+                });
+
+                // ===== CHAT =====
+                function renderChats() {
+                    const chats = getChats();
+                    const user = getCurrentUser();
+                    chatBox.innerHTML = '';
+                    if (chats.length === 0) {
+                        chatBox.innerHTML =
+                            '<div style="text-align:center;color:var(--text-muted);padding:30px 0;"><i class="fas fa-comment-slash"></i> Belum ada pesan.</div>';
+                        return;
+                    }
+                    chats.forEach(msg => {
+                        const div = document.createElement('div');
+                        div.className = 'chat-message ' + (msg.username === (user ? user.username : '') ? 'own' :
+                            'other');
+                        const time = new Date(msg.timestamp).toLocaleTimeString('id-ID', { hour: '2-digit',
+                            minute: '2-digit' });
+                        div.innerHTML = `
+                            <span class="chat-user">${msg.nama || msg.username} <span class="chat-time">${time}</span></span>
+                            ${msg.message}
+                        `;
+                        chatBox.appendChild(div);
+                    });
+                    chatBox.scrollTop = chatBox.scrollHeight;
+                }
+
+                function sendMessage() {
+                    const user = getCurrentUser();
+                    if (!user) { alert('⚠️ Silakan login terlebih dahulu!'); return; }
+                    const msg = chatInput.value.trim();
+                    if (!msg) return;
+                    const chats = getChats();
+                    chats.push({ username: user.username, nama: user.nama || user.username, message: msg, timestamp: Date
+                            .now() });
+                    saveChats(chats);
+                    chatInput.value = '';
+                    renderChats();
+                }
+                sendChatBtn.addEventListener('click', sendMessage);
+                chatInput.addEventListener('keydown', function(e) { if (e.key === 'Enter') { e.preventDefault();
+                        sendMessage(); } });
+
+                // ===== CONTROL PANEL =====
+                function updateControlPanel() {
+                    const ua = navigator.userAgent;
+                    let device = 'Desktop';
+                    if (/Mobile|Android|iPhone|iPad/i.test(ua)) device = 'Mobile';
+                    else if (/Tablet/i.test(ua)) device = 'Tablet';
+                    document.getElementById('deviceInfo').textContent = device;
+
+                    if (navigator.getBattery) {
+                        navigator.getBattery().then(battery => {
+                            const level = Math.round(battery.level * 100);
+                            const icon = level > 50 ? '🔋' : level > 20 ? '🪫' : '⚠️';
+                            document.getElementById('batteryInfo').textContent = icon + ' ' + level + '%';
+                        }).catch(() => {
+                            document.getElementById('batteryInfo').textContent = '🔌 Tidak tersedia';
+                        });
+                    } else {
+                        document.getElementById('batteryInfo').textContent = '🔌 Tidak didukung';
+                    }
+
+                    function updateTime() {
+                        const now = new Date();
+                        document.getElementById('timeDisplay').textContent = now.toLocaleTimeString('id-ID', { hour: '2-digit',
+                            minute: '2-digit', second: '2-digit' });
+                    }
+                    updateTime();
+                    setInterval(updateTime, 1000);
+                }
+
+                // ===== MUSIC PLAYER =====
+                // URL lagu dari yang diminta
+                const SONG_URL = 'https://increasing-salmon-bunqydnh.edgeone.dev/';
+
+                const playlist = [
+                    { title: '🎵 Auto Play', artist: 'DJ Class 8F', url: SONG_URL },
+                    { title: 'DJ GASENTRA', artist: 'DJ Class 8F', url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3' },
+                    { title: 'DJ REMIX 2024', artist: 'DJ Class 8F', url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3' },
+                    { title: 'DJ NONSTOP', artist: 'DJ Class 8F', url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3' },
+                    { title: 'DJ BASS BOOM', artist: 'DJ Class 8F', url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3' },
+                    { title: 'DJ PARTY', artist: 'DJ Class 8F', url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3' },
+                    { title: 'DJ CLASS 8F', artist: 'DJ Class 8F', url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3' },
+                    { title: 'DJ ENERGY', artist: 'DJ Class 8F', url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3' },
+                    { title: 'DJ NIGHT', artist: 'DJ Class 8F', url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3' },
+                    { title: 'DJ SUMMER', artist: 'DJ Class 8F', url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-10.mp3' }
+                ];
+
+                let currentIndex = 0;
+                let isPlaying = false;
+                let audio = new Audio();
+                let isLoaded = false;
+
+                const playBtn = document.getElementById('playBtn');
+                const prevBtn = document.getElementById('prevBtn');
+                const nextBtn = document.getElementById('nextBtn');
+                const progressSlider = document.getElementById('progressSlider');
+                const currentTimeEl = document.getElementById('currentTime');
+                const durationTimeEl = document.getElementById('durationTime');
+                const nowPlayingTitle = document.getElementById('nowPlayingTitle');
+                const nowPlayingArtist = document.getElementById('nowPlayingArtist');
+                const playlistContainer = document.getElementById('playlistContainer');
+
+                function formatTime(seconds) {
+                    if (isNaN(seconds) || !isFinite(seconds)) return '0:00';
+                    const m = Math.floor(seconds / 60);
+                    const s = Math.floor(seconds % 60);
+                    return m + ':' + (s < 10 ? '0' : '') + s;
+                }
+
+                function loadTrack(index) {
+                    const track = playlist[index];
+                    if (!track) return;
+                    audio.src = track.url;
+                    audio.load();
+                    isLoaded = false;
+                    nowPlayingTitle.textContent = track.title;
+                    nowPlayingArtist.textContent = track.artist;
+                    document.querySelectorAll('.playlist-item').forEach((el, i) => {
+                        el.classList.toggle('active', i === index);
+                    });
+                    progressSlider.value = 0;
+                    currentTimeEl.textContent = '0:00';
+                    durationTimeEl.textContent = '0:00';
+                    isPlaying = false;
+                    playBtn.innerHTML = '<i class="fas fa-play"></i>';
+                    audio.addEventListener('canplaythrough', function() {
+                        isLoaded = true;
+                        durationTimeEl.textContent = formatTime(audio.duration);
+                        if (isPlaying) audio.play();
+                    }, { once: true });
+                }
+
+                function togglePlay() {
+                    if (!audio.src) {
+                        loadTrack(currentIndex);
+                        setTimeout(() => {
+                            audio.play().catch(() => {});
+                            isPlaying = true;
+                            playBtn.innerHTML = '<i class="fas fa-pause"></i>';
+                        }, 100);
+                        return;
+                    }
+                    if (!isLoaded && audio.src) {
+                        audio.load();
+                        audio.addEventListener('canplaythrough', function() {
+                            isLoaded = true;
+                            audio.play();
+                            isPlaying = true;
+                            playBtn.innerHTML = '<i class="fas fa-pause"></i>';
+                        }, { once: true });
+                        return;
+                    }
+                    if (audio.paused) {
+                        audio.play().catch(() => {});
+                        isPlaying = true;
+                        playBtn.innerHTML = '<i class="fas fa-pause"></i>';
+                    } else {
+                        audio.pause();
+                        isPlaying = false;
+                        playBtn.innerHTML = '<i class="fas fa-play"></i>';
+                    }
+                }
+
+                function playNext() {
+                    currentIndex = (currentIndex + 1) % playlist.length;
+                    isPlaying = true;
+                    loadTrack(currentIndex);
+                    setTimeout(() => {
+                        audio.play().catch(() => {});
+                        playBtn.innerHTML = '<i class="fas fa-pause"></i>';
+                    }, 100);
+                }
+
+                function playPrev() {
+                    currentIndex = (currentIndex - 1 + playlist.length) % playlist.length;
+                    isPlaying = true;
+                    loadTrack(currentIndex);
+                    setTimeout(() => {
+                        audio.play().catch(() => {});
+                        playBtn.innerHTML = '<i class="fas fa-pause"></i>';
+                    }, 100);
+                }
+
+                playBtn.addEventListener('click', togglePlay);
+                nextBtn.addEventListener('click', playNext);
+                prevBtn.addEventListener('click', playPrev);
+
+                audio.addEventListener('timeupdate', function() {
+                    if (audio.duration) {
+                        const percent = (audio.currentTime / audio.duration) * 100;
+                        progressSlider.value = percent;
+                        currentTimeEl.textContent = formatTime(audio.currentTime);
+                    }
+                });
+
+                audio.addEventListener('ended', function() {
+                    playNext();
+                });
+
+                progressSlider.addEventListener('input', function() {
+                    if (audio.duration) {
+                        const time = (this.value / 100) * audio.duration;
+                        audio.currentTime = time;
+                    }
+                });
+
+                function renderPlaylist() {
+                    playlistContainer.innerHTML = '';
+                    playlist.forEach((track, index) => {
+                        const div = document.createElement('div');
+                        div.className = 'playlist-item' + (index === currentIndex ? ' active' : '');
+                        div.innerHTML = `
+                            <div class="play-icon"><i class="fas fa-music"></i></div>
+                            <div class="playlist-info">
+                                <div class="pl-title">${track.title}</div>
+                                <div class="pl-artist">${track.artist}</div>
+                            </div>
+                        `;
+                        div.addEventListener('click', function() {
+                            currentIndex = index;
+                            isPlaying = true;
+                            loadTrack(index);
+                            setTimeout(() => {
+                                audio.play().catch(() => {});
+                                playBtn.innerHTML = '<i class="fas fa-pause"></i>';
+                            }, 100);
+                        });
+                        playlistContainer.appendChild(div);
+                    });
+                }
+
+                // ===== AUTOPLAY =====
+                function autoPlay() {
+                    // Cari index lagu auto play
+                    const autoIndex = playlist.findIndex(t => t.title.includes('Auto Play'));
+                    if (autoIndex !== -1) {
+                        currentIndex = autoIndex;
+                        loadTrack(currentIndex);
+                        setTimeout(() => {
+                            audio.play().catch(() => {});
+                            isPlaying = true;
+                            playBtn.innerHTML = '<i class="fas fa-pause"></i>';
+                            // Set looping agar tidak berhenti
+                            audio.loop = true;
+                        }, 500);
+                    } else {
+                        currentIndex = 0;
+                        loadTrack(0);
+                        setTimeout(() => {
+                            audio.play().catch(() => {});
+                            isPlaying = true;
+                            playBtn.innerHTML = '<i class="fas fa-pause"></i>';
+                            audio.loop = true;
+                        }, 500);
+                    }
+                }
+
+                renderPlaylist();
+
+                // ===== INIT =====
+                updateUI();
+                renderChats();
+                updateControlPanel();
+
+                // Auto-play saat halaman dimuat
+                autoPlay();
+
+                // Auto refresh chat
+                setInterval(renderChats, 3000);
+
+                console.log('📦 Class 8F Portfolio siap!');
+                console.log('🔑 Demo: admin / 123456');
+                console.log('🎵 Auto-play lagu dari: ' + SONG_URL);
+            }
+
+            // Jika loading sudah selesai sebelum inisialisasi
+            if (mainContent.style.display !== 'none') {
+                initApp();
+            }
+
+        })();
+    </script>
+
+</body>
+</html>
